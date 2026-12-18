@@ -1,0 +1,109 @@
+version: v0.4
+project:
+  name: Cancellation across the three balanced cuts of four-party code tensors
+  description: >-
+    How much cancellation is necessary when a coherent sum of four-party
+    networks saves on shared edge dimensions? For a code tensor whose three
+    balanced flattenings are permutation matrices, each branch may use its own
+    six edge dimensions and arbitrary complex local maps. Grouping branches by
+    their cheapest cut bounds squared fidelity in terms of the squared norms
+    of three group sums. A quantitative saving forces two nonzero groups
+    to have negative real normalized inner product, with a threshold tending
+    to minus one half. A second inequality uses the sum of the branch norms.
+    With pairwise nonnegative real branch overlaps, fixed positive fidelity
+    and subexponentially many branches, the normalized cost is at least
+    three in the limit inferior. A single star attains three. The target
+    condition is preserved by tensor powers grouped by party.
+  authors: [Zhonghan Wang]
+  responsible_maintainers: [Zhonghan Wang]
+  license: Apache-2.0
+classification:
+  arxiv: [math.IT, quant-ph]
+  msc2020: [15A69, 81P45, 94B05]
+sources:
+  - title: Coherent sums of pairwise resources for half-rate linear MDS tensors
+    type: paper
+    authors: [Zhonghan Wang]
+    location: https://doi.org/10.5281/zenodo.25302557
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      Section 1 of preprint v1.0.0 defines bit cost and squared fidelity.
+      Its fixed-capacity proof uses a common balanced cut and the star
+      construction. Here each branch selects its own cut. The group bounds,
+      angle criterion and nonnegative-overlap hypothesis are extensions
+      developed for this formalization. The preprint's spectral estimates
+      for unrestricted variable capacities are outside the formal claims.
+related_formalizations:
+  - id: https://github.com/Wangzhonghan311/mds-tensors/tree/56ea69ba8eb1ec5f01000b9b997203e6f0dbb34e/lean
+    relationship: independent
+    note: >-
+      The earlier Lean supplement covers a sweep, finite estimates and
+      conditional network bounds. This development works directly with
+      complex amplitudes and imports no module from that supplement.
+status:
+  scope: >-
+    Seven theorems about the three permutation flattenings, finite fidelity
+    bounds, angle obstruction, nonnegative real overlap, and star witness.
+    The unrestricted optimum remains open. The sequence theorem starts at
+    n = 0 and gives an eventual lower bound. The star witness is pointwise.
+    No definition of an infimum over all sequences is required.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: manual
+      tool_setup: Research direction, choice of problem, and request for formal verification.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Mathematical derivations, proof design, Lean implementation, local
+        checking and preparation of this repository and its documentation.
+  notes: >-
+    OpenAI language models also contributed to the informal source as
+    disclosed in that preprint. Research priority has not been established.
+fidelity:
+  divergences: >-
+    The formalization includes arbitrary finite alphabets and any target
+    with the three permutation flattenings. Zero edge dimensions are allowed
+    and yield zero branches. Lean division gives zero fidelity on zero
+    inputs. Cost three requires an overlap restriction for the lower bound.
+    The seven statement placeholders occur only in the separate Challenge.
+review:
+  status: self-assessed
+  notes: >-
+    Local Lean compilation, inspection of declaration types and transitive
+    axioms, and comparison with the source definitions. No human peer review
+    of this formalization is claimed.
+alignment:
+  namespace: ThreeCuts
+  statements:
+    - source: Preservation of permutation flattenings under grouped tensor powers
+      lean: ThreeCuts.copies_mds
+      module: Solution
+      status: proved
+    - source: Squared fidelity and the norms of the three group sums
+      lean: ThreeCuts.grouped_fidelity
+      module: Solution
+      status: proved
+    - source: Squared fidelity and the sum of individual branch norms
+      lean: ThreeCuts.kappa_fidelity
+      module: Solution
+      status: proved
+    - source: Quantitative negative real angle between distinct groups
+      lean: ThreeCuts.forced_pair
+      module: Solution
+      status: proved
+    - source: Bound under a nonnegative sum of real cross terms between groups
+      lean: ThreeCuts.group_nonnegative_fidelity
+      module: Solution
+      status: proved
+    - source: Eventual rate lower bound under nonnegative pairwise real branch overlaps
+      lean: ThreeCuts.asymptotic_lower
+      module: Solution
+      status: proved
+    - source: Exact cost witness in each positive dimension
+      lean: ThreeCuts.star_attains
+      module: Solution
+      status: proved

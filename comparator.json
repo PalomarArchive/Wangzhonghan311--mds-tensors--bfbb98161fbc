@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ThreeCuts.copies_mds",
+    "ThreeCuts.grouped_fidelity",
+    "ThreeCuts.kappa_fidelity",
+    "ThreeCuts.forced_pair",
+    "ThreeCuts.group_nonnegative_fidelity",
+    "ThreeCuts.asymptotic_lower",
+    "ThreeCuts.star_attains"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
