@@ -123,7 +123,32 @@ The source preprint retains its own CC BY 4.0 license.
 
 ## Checking the statements
 
-Use the pinned Lean and Mathlib revisions. Run `lake build Solution Challenge`,
+Use the toolchain in `lean-toolchain` and the exact dependency commits
+in [lake-manifest.json](lake-manifest.json). A fresh checkout needs network
+access to fetch transitive dependencies, including ProofWidgets4. To check
+that the pinned ProofWidgets4 source is reachable before a long build,
+run this from the repository root with Git and Python 3.
+
+```sh
+python3 - <<'PYTHON'
+import json, subprocess, tempfile
+from pathlib import Path
+packages = json.loads(Path("lake-manifest.json").read_text())["packages"]
+pkg = next(x for x in packages if x["name"] == "proofwidgets")
+with tempfile.TemporaryDirectory() as d:
+    def git(*args):
+        return subprocess.check_output(["git", "-C", d, *args], text=True).strip()
+    git("init", "-q")
+    git("fetch", "--quiet", "--depth=1", pkg["url"], pkg["rev"])
+    if git("rev-parse", "FETCH_HEAD^{commit}") != pkg["rev"]:
+        raise SystemExit("Unexpected ProofWidgets4 revision")
+    print("Fetched ProofWidgets4", pkg["rev"])
+PYTHON
+```
+
+This diagnostic checks the download from the current machine only. On a
+connection timeout, retry the fetch with network access restored, keeping
+the manifest unchanged. To verify the proofs, run `lake build Solution Challenge`,
 then `lake comparator` in a supported Linux environment. The seven statement
 holes in Challenge are intentional. Solution has no holes. The allowed
 axioms are `propext`, `Classical.choice` and `Quot.sound`.
